@@ -4,10 +4,10 @@
 export type UploadKind = "resume" | "id-photo" | "document";
 
 export const uploadLimits: Record<UploadKind, { maxMb: number; accept: string; types: string[] }> = {
-  resume: { maxMb: 5, accept: "application/pdf,.pdf", types: ["application/pdf"] },
-  "id-photo": { maxMb: 2, accept: "image/jpeg,image/png,.jpg,.jpeg,.png", types: ["image/jpeg", "image/png"] },
+  resume: { maxMb: 10, accept: "application/pdf,.pdf", types: ["application/pdf"] },
+  "id-photo": { maxMb: 10, accept: "image/jpeg,image/png,.jpg,.jpeg,.png", types: ["image/jpeg", "image/png"] },
   document: {
-    maxMb: 5,
+    maxMb: 10,
     accept: "application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png",
     types: ["application/pdf", "image/jpeg", "image/png"],
   },

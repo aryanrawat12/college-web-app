@@ -16,18 +16,18 @@ type Kind = {
 
 const KINDS: Record<string, Kind> = {
   resume: {
-    maxBytes: 5 * 1024 * 1024,
+    maxBytes: 10 * 1024 * 1024,
     types: { pdf: { mime: "application/pdf", magic: [0x25, 0x50, 0x44, 0x46] } },
   },
   "id-photo": {
-    maxBytes: 2 * 1024 * 1024,
+    maxBytes: 10 * 1024 * 1024,
     types: {
       jpg: { mime: "image/jpeg", magic: [0xff, 0xd8, 0xff] },
       png: { mime: "image/png", magic: [0x89, 0x50, 0x4e, 0x47] },
     },
   },
   document: {
-    maxBytes: 5 * 1024 * 1024,
+    maxBytes: 10 * 1024 * 1024,
     types: {
       pdf: { mime: "application/pdf", magic: [0x25, 0x50, 0x44, 0x46] },
       jpg: { mime: "image/jpeg", magic: [0xff, 0xd8, 0xff] },

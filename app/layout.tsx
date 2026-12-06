@@ -9,6 +9,7 @@ import FloatingActions from "@/components/shared/FloatingActions";
 import { fetchContactInfo, fetchNavMenu, fetchTheme } from "@/lib/queries";
 import { headerNav } from "@/lib/nav";
 import { themes } from "@/lib/themes";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 // Lora everywhere — one family for sans/serif/mono (see globals.css).
@@ -19,6 +20,9 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_IN" },
   title: {
     default: "Akhil Bharti Group of Institutes (ABGI), Bhopal",
     template: "%s | ABGI",

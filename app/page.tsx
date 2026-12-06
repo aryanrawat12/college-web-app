@@ -11,6 +11,7 @@ import SchoolsGrid from "@/components/home/SchoolsGrid";
 import Testimonials from "@/components/home/Testimonials";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import Reveal from "@/components/shared/Reveal";
+import SiteJsonLd from "@/components/shared/SiteJsonLd";
 import {
   fetchAccreditations,
   fetchAnnouncements,
@@ -31,6 +32,7 @@ import {
 
 export const metadata = {
   title: { absolute: "Akhil Bharti Group of Institutes (ABGI), Bhopal" },
+  alternates: { canonical: "/" },
   description:
     "Pharmacy, Management and Teacher Education programmes at ABGI, Bhopal. Approved by AICTE & PCI, affiliated to RGPV Bhopal. Admissions open 2026–27.",
 };
@@ -152,6 +154,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <SiteJsonLd />
       <Hero
         title={sc.hero?.heading || settings?.heroTitle || undefined}
         subtitle={sc.hero?.description || settings?.heroSubtitle || undefined}

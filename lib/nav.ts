@@ -97,8 +97,20 @@ export const studentCornerMenu = "Students";
 const isStudentCorner = (e: NavEntry) =>
   e.kind === "group" && e.group.label.toLowerCase() === studentCornerMenu.toLowerCase();
 
-/** Entries for the header / mobile menu (everything except Student Corner). */
-export const headerNav = (menu: NavEntry[]) => menu.filter((e) => !isStudentCorner(e));
+export const homeLink: NavLink = { label: "Home", href: routes.home };
+
+const isHome = (e: NavEntry) => e.kind === "link" && e.link.href.trim() === routes.home;
+
+/**
+ * Entries for the header / mobile menu: Home first (unless the admin menu
+ * already has a link to "/"), then everything except Student Corner.
+ */
+export const headerNav = (menu: NavEntry[]) => {
+  const entries = menu.filter((e) => !isStudentCorner(e));
+  return entries.some(isHome)
+    ? entries
+    : [{ kind: "link", link: homeLink } as NavEntry, ...entries];
+};
 
 /** Links for the Student Corner page. */
 export const studentCornerLinks = (menu: NavEntry[]): NavLink[] => {

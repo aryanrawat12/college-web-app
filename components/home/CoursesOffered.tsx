@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isRemoteImage } from "@/lib/remote-image";
 import Link from "next/link";
 import { SectionHeading } from "@/components/shared/ContentSection";
 import { departmentCourses } from "@/lib/home-data";
@@ -17,6 +18,7 @@ export default function CoursesOffered() {
             <div className="relative h-44 w-full sm:h-48">
               <Image
                 src={dept.image}
+                unoptimized={isRemoteImage(dept.image)}
                 alt={dept.title}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"

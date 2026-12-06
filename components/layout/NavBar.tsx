@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { isRemoteImage } from "@/lib/remote-image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -187,6 +188,7 @@ export default function NavBar({ menu }: { menu: NavEntry[] }) {
           >
             <Image
               src={siteConfig.logo}
+              unoptimized={isRemoteImage(siteConfig.logo)}
               alt="ABGI logo"
               fill
               className="object-cover"

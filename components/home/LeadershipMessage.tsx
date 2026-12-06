@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isRemoteImage } from "@/lib/remote-image";
 import Link from "next/link";
 import type { SectionText } from "@/lib/queries";
 import { leadershipSnippet as fallbackLeader } from "@/lib/home-data";
@@ -22,6 +23,7 @@ export default function LeadershipMessage({
           <div className="relative mx-auto aspect-[4/5] w-44 overflow-hidden rounded-2xl border border-border-warm md:mx-0 md:w-full">
             <Image
               src={leadershipSnippet.image}
+              unoptimized={isRemoteImage(leadershipSnippet.image)}
               alt={`${leadershipSnippet.name}, ${leadershipSnippet.role}`}
               fill
               className="object-cover"

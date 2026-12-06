@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isRemoteImage } from "@/lib/remote-image";
 import Link from "next/link";
 import type { SectionText } from "@/lib/queries";
 import { navSchools } from "@/lib/home-data";
@@ -41,6 +42,7 @@ export default function SchoolsGrid({ content }: { content?: SectionText }) {
               <div className="relative h-44 overflow-hidden bg-cream-2">
                 <Image
                   src={s.image}
+                  unoptimized={isRemoteImage(s.image)}
                   alt={s.name}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"

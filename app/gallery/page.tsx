@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isRemoteImage } from "@/lib/remote-image";
 import PageHeaderImage from "@/components/shared/PageHeaderImage";
 
 export const metadata = {
@@ -34,6 +35,7 @@ export default function GalleryPage() {
             >
               <Image
                 src={photo.src}
+                unoptimized={isRemoteImage(photo.src)}
                 alt={photo.alt}
                 fill
                 loading={i < 3 ? undefined : "lazy"}

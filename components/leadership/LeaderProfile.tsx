@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isRemoteImage } from "@/lib/remote-image";
 
 type LeaderProfileProps = {
   imageSrc: string;
@@ -23,6 +24,7 @@ export default function LeaderProfile({
         <div className="relative mx-auto w-full max-w-[280px] shrink-0 overflow-hidden rounded-lg shadow-lg md:mx-0 md:max-w-[300px] lg:max-w-[320px]">
           <Image
             src={imageSrc}
+            unoptimized={isRemoteImage(imageSrc)}
             alt={imageAlt}
             width={320}
             height={400}

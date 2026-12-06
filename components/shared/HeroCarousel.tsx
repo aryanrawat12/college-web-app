@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { isRemoteImage } from "@/lib/remote-image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
@@ -71,6 +72,7 @@ export default function HeroCarousel({
         >
           <Image
             src={src}
+            unoptimized={isRemoteImage(src)}
             alt={`Campus highlight ${i + 1}`}
             fill
             priority={i === 0}
